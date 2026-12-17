@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from .diff import Change, compare, keyword_hits
 from .extract import Snapshot, extract
+from ..db import connect
 
 USER_AGENT = "watchtower-alerts/1.0 (+https://github.com/nensinga/watchtower-alerts)"
 
@@ -37,7 +38,7 @@ def fetch(url: str, timeout: float = 30) -> str:
 
 class Store:
     def __init__(self, path: str = "watchtower.sqlite3"):
-        self.db = sqlite3.connect(path)
+        self.db = connect(path)
         self.db.executescript("""
             create table if not exists snapshots(page text primary key, lines text, images text, taken real);
             create table if not exists words(page text, word text, primary key(page, word));

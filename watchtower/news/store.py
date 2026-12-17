@@ -4,6 +4,7 @@ from __future__ import annotations
 import sqlite3
 import time
 from pathlib import Path
+from ..db import connect
 
 SCHEMA = """
 create table if not exists seen(url text primary key, source text, first_seen real);
@@ -14,7 +15,7 @@ create table if not exists feed_state(source text primary key, etag text, last_m
 
 class Store:
     def __init__(self, path: str | Path = "watchtower.sqlite3"):
-        self.db = sqlite3.connect(str(path))
+        self.db = connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
 

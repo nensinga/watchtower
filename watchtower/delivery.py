@@ -13,6 +13,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from .db import connect
 
 SCHEMA = """create table if not exists outbox(id integer primary key, tool text, text text, created real,
     attempts integer default 0, next_try real default 0, sent real, error text)"""
@@ -55,7 +56,7 @@ class Console:
 
 class Outbox:
     def __init__(self, path: str, notifier, log=print, clock=time.time):
-        self.db = sqlite3.connect(path)
+        self.db = connect(path)
         self.db.execute(SCHEMA)
         self.notifier, self.log, self.clock = notifier, log, clock
 

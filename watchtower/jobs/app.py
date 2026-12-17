@@ -9,11 +9,12 @@ import time
 from . import sources
 from .fit import DEFAULT_KEYWORDS, FitChecker, worth_checking
 from .sources import Job
+from ..db import connect
 
 
 class Store:
     def __init__(self, path: str = "watchtower.sqlite3"):
-        self.db = sqlite3.connect(path)
+        self.db = connect(path)
         self.db.executescript("""
             create table if not exists jobs(id text primary key, source text, title text, link text, text text,
               budget text, usd_max real, hourly integer, posted real, seen real, checked integer default 0,
