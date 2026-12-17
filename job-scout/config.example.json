@@ -1,0 +1,9 @@
+{
+  "database": "job-scout.sqlite3",
+  "telegram_chat_id": "123456789",
+  "model": "gpt-4o-mini",
+  "ai_budget_usd_per_month": 2.0,
+  "min_budget_usd": 50,
+  "sources": ["freelancer", "hn"],
+  "profile": "Python developer who builds monitoring and alert systems: news and website change tracking, feed and data collection, Telegram/Discord bots, AI filtering and summaries. Runs services on Linux with SQLite. Best at small, clearly scoped automation jobs. English only."
+}
