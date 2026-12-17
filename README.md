@@ -12,8 +12,10 @@ These are the open parts of Watchtower, a private monitoring system I run 24/7 (
 ```
  news    RSS / Atom / sitemaps ─► new? ─► keywords ─► AI question (optional) ─┐
  pages   web pages ─► visible text ─► real change? ─► keywords (optional) ───┼─► outbox ─► Telegram
- jobs    Freelancer.com, HN hiring ─► budget + keywords ─► AI fit and risk ───┘   (SQLite, retries, in order)
+ jobs    Freelancer.com, HN hiring ─► budget + keywords ─► AI fit and risk ───┘
 ```
+
+The outbox is a SQLite table: alerts wait there until Telegram accepts them, and go out in order.
 
 Use any one of them or all three. A section missing from the config is simply not run.
 
