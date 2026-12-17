@@ -1,4 +1,4 @@
-# watchtower-alerts
+# Watchtower
 
 **News stories, web page changes and freelance jobs, sent to Telegram minutes after they appear, from one config file and one process.**
 
