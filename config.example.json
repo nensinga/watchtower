@@ -1,0 +1,34 @@
+{
+  "database": "watchtower.sqlite3",
+  "telegram_chat_id": "123456789",
+
+  "news": {
+    "ai": {
+      "enabled": false,
+      "model": "gpt-4o-mini",
+      "question": "Is this story about a brand-new product launch (not a review, update or rumour)?"
+    },
+    "keywords": {"include": ["launch(es|ed)?", "unveil(s|ed)?", "announce(s|d)?"], "exclude": ["opinion"]},
+    "sources": [
+      {"name": "Hacker News", "url": "https://hnrss.org/frontpage", "poll_seconds": 120},
+      {"name": "The Verge", "url": "https://www.theverge.com/rss/index.xml", "poll_seconds": 180, "ai": true},
+      {"name": "BBC Technology", "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+       "keywords": {"include": ["AI", "robot(s)?"]}}
+    ]
+  },
+
+  "pages": [
+    {"name": "Python downloads", "url": "https://www.python.org/downloads/", "interval": 900},
+    {"name": "PSF sponsors", "url": "https://www.python.org/psf/sponsorship/", "interval": 600,
+     "keywords": ["sponsor", "new"], "ignore": ["^Updated"]}
+  ],
+
+  "jobs": {
+    "every_seconds": 300,
+    "model": "gpt-4o-mini",
+    "ai_budget_usd_per_month": 2.0,
+    "min_budget_usd": 50,
+    "sources": ["freelancer", "hn"],
+    "profile": "Python developer who builds monitoring and alert systems: news and website change tracking, feed and data collection, Telegram/Discord bots, AI filtering and summaries. Runs services on Linux with SQLite. Best at small, clearly scoped automation jobs. English only."
+  }
+}

@@ -1,9 +1,0 @@
-{
-  "database": "page-watch.sqlite3",
-  "telegram_chat_id": "123456789",
-  "pages": [
-    {"name": "Python downloads", "url": "https://www.python.org/downloads/", "interval": 900},
-    {"name": "Example pricing", "url": "https://example.com/pricing", "interval": 600,
-     "element_id": "plans", "keywords": ["free", "new plan"], "ignore": ["^Sale ends"]}
-  ]
-}
