@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/python-3.10+-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-success)
-![Tests](https://github.com/nensinga/watchtower-alerts/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/nensinga/watchtower/actions/workflows/tests.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 These are the open parts of Watchtower, a private monitoring system I run 24/7 (250+ sources, typically 10–30 seconds from publication to alert), cleaned up for general use. Three watchers share one delivery path:
@@ -22,7 +22,7 @@ Use any one of them or all three. A section missing from the config is simply no
 ## Quick start
 
 ```bash
-git clone https://github.com/nensinga/watchtower-alerts && cd watchtower-alerts
+git clone https://github.com/nensinga/watchtower && cd watchtower
 cp config.example.json config.json     # keep the sections you want
 python -m watchtower once              # first run learns what already exists
 python -m watchtower run               # keep watching
@@ -135,10 +135,10 @@ Job text is treated as untrusted input: the model is told never to follow instru
 ## Run it as a service
 
 ```ini
-# /etc/systemd/system/watchtower-alerts.service
+# /etc/systemd/system/watchtower.service
 [Service]
-WorkingDirectory=/opt/watchtower-alerts
-EnvironmentFile=/opt/watchtower-alerts/.env
+WorkingDirectory=/opt/watchtower
+EnvironmentFile=/opt/watchtower/.env
 ExecStart=/usr/bin/python3 -m watchtower run
 Restart=always
 ```

@@ -13,7 +13,7 @@ from .diff import Change, compare, keyword_hits
 from .extract import Snapshot, extract
 from ..db import connect
 
-USER_AGENT = "watchtower-alerts/1.0 (+https://github.com/nensinga/watchtower-alerts)"
+USER_AGENT = "watchtower/1.0 (+https://github.com/nensinga/watchtower)"
 
 
 @dataclass

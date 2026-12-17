@@ -10,7 +10,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from email.utils import parsedate_to_datetime
 
-USER_AGENT = "watchtower-alerts/1.0 (+https://github.com/nensinga/watchtower-alerts)"
+USER_AGENT = "watchtower/1.0 (+https://github.com/nensinga/watchtower)"
 
 # Rough conversion rates, only used to sort budgets into sizes.
 TO_USD = {"USD": 1, "EUR": 1.15, "GBP": 1.33, "AUD": .65, "CAD": .72, "NZD": .58, "SGD": .77, "HKD": .128, "INR": .0115}

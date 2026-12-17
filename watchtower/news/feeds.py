@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
-USER_AGENT = "watchtower-alerts/1.0 (+https://github.com/nensinga/watchtower-alerts)"
+USER_AGENT = "watchtower/1.0 (+https://github.com/nensinga/watchtower)"
 MAX_BYTES = 10_000_000
 
 
